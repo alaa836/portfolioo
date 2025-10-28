@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A'laa Hassan - Front-End Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        :root {
+            --primary-light: #ffdee9;
+            --secondary-light: #b5fffc;
+            --text-light: #333;
+            --bg-light: #fff;
+
+            --primary-dark: #1e1e2f;
+            --secondary-dark: #ff80ab;
+            --text-dark: #f0f0f0;
+            --bg-dark: #121212;
+        }
+
+        * {margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth;}
+        body {font-family:'Poppins',sans-serif;line-height:1.6;background-color:var(--bg-light);color:var(--text-light);transition: background-color 0.5s, color 0.5s;position: relative;overflow-x:hidden;}
+        body.dark {background-color:var(--bg-dark);color:var(--text-dark);}
+        a{text-decoration:none;color:inherit;}
+        img{max-width:100%;display:block;}
+
+        .toggle-btn {position:fixed;top:20px;right:20px;background:var(--secondary-light);border:none;padding:10px 15px;cursor:pointer;border-radius:50px;font-weight:bold;transition:0.3s;z-index:1000;}
+        body.dark .toggle-btn {background:var(--secondary-dark);color:#fff;}
+
+        /* Hero */
+        .hero {min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;background:linear-gradient(135deg, var(--primary-light), var(--secondary-light));transition: background 0.5s;position:relative;overflow:hidden;}
+        body.dark .hero {background:linear-gradient(135deg, var(--primary-dark), var(--secondary-dark));}
+        .hero img {width:150px;height:150px;border-radius:50%;margin-bottom:20px;border:5px solid var(--secondary-light);transition: transform 0.5s, opacity 1s;}
+        body.dark .hero img {border-color: var(--secondary-dark);}
+        .hero img:hover {transform: scale(1.1) rotate(5deg);}
+        .hero h1, .hero p, .hero .btn {opacity:0; transform: translateY(20px); transition: opacity 1s ease, transform 1s ease;}
+        .hero.visible h1, .hero.visible p, .hero.visible .btn {opacity:1; transform: translateY(0);}
+        .hero h1 {font-size:2.5rem;margin-bottom:10px;}
+        .hero p {font-size:1.2rem;margin-bottom:20px;}
+        .hero .btn {padding:12px 30px;border:none;background-color:var(--secondary-light);color:#fff;font-weight:bold;border-radius:25px;cursor:pointer;transition:0.3s;}
+        body.dark .hero .btn {background-color:var(--secondary-dark);}
+        .hero .btn:hover {transform: scale(1.05);}
+
+        section {padding:80px 20px;max-width:1200px;margin:0 auto;}
+        h2{text-align:center;font-size:2rem;margin-bottom:40px;position:relative;}
+        h2::after {content:'';width:60px;height:3px;background-color:var(--secondary-light);display:block;margin:10px auto 0;border-radius:5px;}
+        body.dark h2::after {background-color:var(--secondary-dark);}
+
+        .about p {max-width:700px;margin:0 auto;font-size:1.1rem;line-height:1.8;opacity:0; transform: translateY(20px); transition: opacity 1s ease, transform 1s ease;}
+        .about.visible p {opacity:1; transform: translateY(0);}
+
+        .skills {display:flex;flex-wrap:wrap;justify-content:center;gap:20px;}
+        .skill {background-color:var(--secondary-light);padding:15px 25px;border-radius:25px;font-weight:bold;display:flex;align-items:center;gap:10px;transition: transform 0.3s, opacity 1s;opacity:0; transform: translateY(20px);}
+        body.dark .skill {background-color:var(--secondary-dark);color:#fff;}
+        .skill:hover {transform: scale(1.1);}
+        .skill.visible {opacity:1; transform: translateY(0);}
+
+        .projects {display:grid;grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));gap:30px;}
+        .project-card {position:relative;overflow:hidden;border-radius:15px;cursor:pointer;transition: transform 0.5s;}
+        .project-card img {width:100%;height:200px;object-fit:cover;transition: transform 0.5s;}
+        .project-card:hover img {transform: scale(1.1);}
+        .project-card .overlay {position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);opacity:0;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;transition: opacity 0.3s;}
+        .project-card:hover .overlay {opacity:1;}
+        .project-card .overlay h3 {margin-bottom:10px;font-size:1.2rem;}
+        .project-card .overlay a {padding:8px 20px;border-radius:20px;background-color:var(--secondary-light);color:#fff;font-weight:bold;text-decoration:none;transition: transform 0.3s;}
+        body.dark .project-card .overlay a {background-color:var(--secondary-dark);}
+        .project-card .overlay a:hover {transform: scale(1.05);}
+
+        #contactForm {display:flex;flex-direction:column;gap:15px;max-width:500px;margin:0 auto;opacity:0; transform: translateY(20px); transition: opacity 1s ease, transform 1s ease;}
+        #contactForm.visible {opacity:1; transform: translateY(0);}
+        #contactForm input,#contactForm textarea {padding:12px 15px;border-radius:10px;border:1px solid #ccc;font-size:1rem;transition:border-color 0.3s;}
+        body.dark #contactForm input,body.dark #contactForm textarea {background-color:#1e1e2f;color:#f0f0f0;border-color:#555;}
+        #contactForm input:focus,#contactForm textarea:focus {outline:none;border-color:var(--secondary-light);}
+        body.dark #contactForm input:focus,body.dark #contactForm textarea:focus {border-color:var(--secondary-dark);}
+        #contactForm button {padding:12px;border:none;border-radius:25px;background-color:var(--secondary-light);color:#fff;font-weight:bold;cursor:pointer;transition: transform 0.3s;}
+        body.dark #contactForm button {background-color:var(--secondary-dark);}
+        #contactForm button:hover {transform: scale(1.05);}
+
+        /* Snow effect */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            background: #fff;
+            border-radius: 50%;
+            opacity: 0.8;
+            pointer-events: none;
+            z-index: 999;
+            animation-name: fall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        @media (max-width:768px){.hero h1{font-size:2rem;}.hero p{font-size:1rem;}h2{font-size:1.7rem;}}
+    </style>
+</head>
+<body>
+
+<button class="toggle-btn" onclick="toggleDarkMode()">🌙</button>
+
+<section class="hero">
+    <img src="./صورة واتساب بتاريخ 2025-10-26 في 16.17.28_c6eddfc9.jpg" >
+    <h1>A'laa Hassan</h1>
+    <p>A Front-End Developer who loves creating interactive, user-friendly web experiences.<br>
+       I work with HTML, CSS, JavaScript, and frameworks like React, using Bootstrap and Tailwind CSS for clean, responsive designs.<br>
+       I'm passionate about UI/UX, performance, and writing clean, maintainable code while always learning and improving my skills.
+    </p>
+    <button class="btn" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">View Projects</button>
+</section>
+
+<section class="about">
+    <h2>About Me</h2>
+    <p>Hello! I'm A'laa Hassan, a Front-End Developer passionate about crafting beautiful and efficient web experiences. I love exploring modern technologies, refining UI/UX designs, and writing clean, maintainable code.</p>
+</section>
+
+<section class="skills-section">
+    <h2>Skills</h2>
+    <div class="skills">
+        <div class="skill"><i class="fab fa-html5"></i> HTML</div>
+        <div class="skill"><i class="fab fa-css3-alt"></i> CSS</div>
+        <div class="skill"><i class="fab fa-js"></i> JavaScript</div>
+        <div class="skill"><i class="fab fa-react"></i> React</div>
+        <div class="skill"><i class="fab fa-bootstrap"></i> Bootstrap</div>
+        <div class="skill"><i class="fas fa-palette"></i> Tailwind CSS</div>
+        <div class="skill"><i class="fas fa-pencil-ruler"></i> UI/UX</div>
+    </div>
+</section>
+
+<section class="projects-section" id="projects">
+    <h2>Projects</h2>
+    <div class="projects">
+        <div class="project-card">
+            <img src="./صورة واتساب بتاريخ 2025-10-28 في 20.41.48_f0ee99f9.jpg" alt="Project 1">
+            <div class="overlay">
+                <h3>Project 1</h3>
+                <a href=" https://alaa836.github.io/head/" target="_blank">View</a>
+            </div>
+        </div>
+        <div class="project-card">
+            <img src="./صورة واتساب بتاريخ 2025-10-28 في 20.45.50_6ea59071.jpg" alt="Project 2">
+            <div class="overlay">
+                <h3>Project 2</h3>
+                <a href="https://alaa836.github.io/watch/" target="_blank">View</a>
+            </div>
+        </div>
+        <div class="project-card">
+            <img src="./صورة واتساب بتاريخ 2025-10-28 في 20.48.24_0c2573b7.jpg" alt="Project 3">
+            <div class="overlay">
+                <h3>Project 3</h3>
+                <a href=" https://alaa836.github.io/desert/" target="_blank">View</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="contact-section">
+    <h2>Contact Me</h2>
+    <form id="contactForm">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+        <textarea id="message" placeholder="Your Message" rows="5" required></textarea>
+        <button type="submit">Send Message</button>
+    </form>
+    <p id="formMsg" style="text-align:center;margin-top:10px;"></p>
+</section>
+
+<script>
+    function toggleDarkMode() {
+        document.body.classList.toggle('dark');
+    }
+
+    // Fade-in effect for sections
+    window.addEventListener('DOMContentLoaded', () => {
+        setTimeout(() => document.querySelector('.hero').classList.add('visible'), 500);
+        setTimeout(() => document.querySelector('.about').classList.add('visible'), 1000);
+        document.querySelectorAll('.skill').forEach((skill, i) => {
+            setTimeout(() => skill.classList.add('visible'), 1200 + i*200);
+        });
+        setTimeout(() => document.getElementById('contactForm').classList.add('visible'), 2000);
+    });
+
+    // Contact Form
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const message = document.getElementById('message').value.trim();
+        const formMsg = document.getElementById('formMsg');
+
+        if(name && email && message){
+            formMsg.style.color = 'green';
+            formMsg.textContent = `Thanks, ${name}! Your message has been sent.`;
+            document.getElementById('contactForm').reset();
+        } else {
+            formMsg.style.color = 'red';
+            formMsg.textContent = 'Please fill all fields.';
+        }
+    });
+
+    // Snow effect
+    function createSnowflake() {
+        const snowflake = document.createElement('div');
+        snowflake.classList.add('snowflake');
+        snowflake.style.left = Math.random() * window.innerWidth + 'px';
+        snowflake.style.width = snowflake.style.height = (Math.random() * 8 + 2) + 'px';
+        snowflake.style.animationDuration = (Math.random() * 5 + 5) + 's';
+        document.body.appendChild(snowflake);
+
+        setTimeout(() => snowflake.remove(), 10000);
+    }
+    setInterval(createSnowflake, 200);
+</script>
+
+</body>
+</html>
+
+
